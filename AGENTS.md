@@ -28,3 +28,8 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Application architecture
+- Keep all payment data in a React context for the current browser session; this assessment prototype deliberately requires no backend, authentication or persistence.
+- Keep CSV validation, approval eligibility and idempotent execution guards in a pure payments module so business safeguards are shared by the UI and tested directly.
+- Use distinct TanStack content routes inside a shared shell for overview, workflow, history and settings so navigation preserves the active batch.
