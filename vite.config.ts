@@ -10,9 +10,15 @@
 import { defineConfig } from "@lovable.dev/vite-tanstack-config";
 
 export default defineConfig({
+  // Static SPA build for Bolt hosting: no server bundle. All app logic is client-side
+  // (no server functions are used), so skipping nitro loses nothing.
+  nitro: false,
   tanstackStart: {
     // Redirect TanStack Start's bundled server entry to src/server.ts (our SSR error wrapper).
     // nitro/vite builds from this
     server: { entry: "server" },
+    // SPA mode emits a pre-rendered index.html shell + client assets instead of
+    // server-rendering routes. outputPath controls the emitted filename (_shell by default).
+    spa: { enabled: true, prerender: { outputPath: "/index" } },
   },
 });
